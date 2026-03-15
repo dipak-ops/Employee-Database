@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Database Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app">
+        <header class="header">
+            <h1>Employee Database</h1>
+            <button class="createEmployee">Add Employee</button>
+        </header>
+
+        <main class="employees">
+            
+            <div class="employees__names">
+                <span class="employees__names--title">Employee List</span>
+                <div class="employees__names--list">
+                    </div>
+            </div>
+
+            <div class="employees__single">
+                <div class="employees__single--title">Employee Information</div>
+                
+                <div class="employees__single--info">
+                    <p class="placeholder-text">Select an employee from the list to view details</p>
+                </div>
+            </div>
+
+        </main>
+
+        <div class="addEmployee">
+            <form class="addEmployee_create">
+                <h3>Add a New Employee</h3>
+                
+                <div class="input-group">
+                    <input type="text" name="firstName" placeholder="First Name" required>
+                    <input type="text" name="lastName" placeholder="Last Name" required>
+                </div>
+
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="number" name="contactNumber" placeholder="Contact Number" required>
+                <input type="text" name="address" placeholder="Location (City, State)" required>
+                
+                <div class="input-label">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" name="dob" id="dob" required>
+                </div>
+
+                <input type="number" name="salary" placeholder="Monthly Salary (₹)" required>
+                <input type="text" name="imageUrl" placeholder="Image URL (Optional)">
+
+                <input type="submit" class="addEmployee_create--submit" value="Submit">
+            </form>
+        </div>
+
+        <div class="resumeModal" id="resumeModal">
+            <div class="resumeContent">
+                <span class="closeResume" id="closeResume">❌</span>
+                <h2 id="resumeName">Employee Resume</h2>
+                <img id="resumePhoto" src="" alt="Profile">
+                <div class="resumeDetails">
+                    <p><b>Email:</b> <span id="resumeEmail"></span></p>
+                    <p><b>Mobile:</b> <span id="resumeMobile"></span></p>
+                    <p><b>Address:</b> <span id="resumeAddress"></span></p>
+                    <p><b>Experience:</b> <span id="resumeExperience"></span></p>
+                    <p><b>Date of Birth:</b> <span id="resumeDOB"></span></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

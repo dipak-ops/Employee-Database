@@ -1,0 +1,331 @@
+/* ---------- GLOBAL VARIABLES ---------- */
+:root {
+  --primary: #1f0f56;
+  --primary-hover: #5a3dff;
+  --bg-gradient:white;
+  --glass-bg: rgba(105, 92, 91, 0.95);
+  --text-main: #0b0a1c;
+  --text-sub: #080815;
+  --danger: #ff5252;
+  --shadow-sm: 0 6px 15px rgba(5, 5, 5, 0.08);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- BODY ---------- */
+body {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  padding: 35px;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto 35px auto;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.header button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.header button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.employees {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.employees > div {
+  background: var(--glass-bg);
+  border-radius: 22px;
+  padding: 28px;
+  height: 620px;
+  overflow-y: auto;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: 0.25s ease;
+}
+
+/* ---------- TITLES ---------- */
+.employees__names--title,
+.employees__single--title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: block;
+}
+
+/* ---------- LEFT PANEL (LIST) ---------- */
+.employees__names {
+  flex: 1;
+}
+
+.employees__names--list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.employees__names--item {
+  padding: 16px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #edf0f7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.employees__names--item:hover {
+  border-color: var(--primary);
+  background: #f8f7ff;
+  transform: translateX(4px);
+}
+
+.employees__names--item.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.employeeDelete {
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  font-style: normal;
+}
+
+.employeeDelete:hover {
+  background: rgba(255, 82, 82, 0.1);
+  color: var(--danger);
+}
+
+/* ---------- RIGHT PANEL (DETAILS) ---------- */
+.employees__single {
+  flex: 2;
+  text-align: center;
+}
+
+.employees__single--info img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 6px solid white;
+  box-shadow: var(--shadow-sm);
+}
+
+.employees__single--heading {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Detail Grid System */
+.employee__details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.detail-item {
+  background: #f3f4f6;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.detail-item:hover {
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-item span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.detail-item p {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+/* ---------- MODALS ---------- */
+.addEmployee,
+.resumeModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 10, 28, 0.65);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.addEmployee_create {
+  background: white;
+  padding: 42px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.addEmployee_create input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #f3f4f6;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+
+.addEmployee_create input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.addEmployee_create--submit {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.addEmployee_create--submit:hover {
+  background: var(--primary-hover);
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 850px) {
+  .employees {
+    flex-direction: column;
+  }
+  .employees > div {
+    height: auto;
+    max-height: 500px;
+  }
+  .employee__details-grid {
+    grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: span 1;
+  }
+} 
+
+
+/* Update your button variable or apply directly */
+:root {
+  --btn-bg: #1a1053; /* Dark Navy/Purple from image */
+  --btn-shadow: rgba(0, 0, 0, 0.2);
+}
+
+.createEmployee {
+  background-color: var(--btn-bg);
+  color: #ffffff;
+  padding: 12px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px; /* Creates the pill shape */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Soft shadow similar to the image */
+  box-shadow: 0 8px 20px var(--btn-shadow);
+  
+  /* Ensure text is centered */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.createEmployee:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.2); /* Slight highlight on hover */
+}
+
+.createEmployee:active {
+  transform: translateY(0);
+}
